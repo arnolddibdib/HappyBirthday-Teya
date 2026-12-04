@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a1055">
+<title>Happy Birthday, Althea 💛</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- ===== PART 1: ENTER ===== -->
+<section class="screen sparkles active" id="screen-enter">
+  <button class="btn btn-big" id="enter-btn">HI!</button>
+</section>
+
+<!-- ===== PART 2: ARE YOU ALTHEA? ===== -->
+<section class="screen sparkles" id="screen-question">
+  <h1 class="question">Hi, Teya! Ikaw ba yern?</h1>
+  <div class="btn-row">
+    <button class="btn" id="yes-btn">Yes</button>
+    <button class="btn ghost" id="no-btn">No</button>
+  </div>
+  <p id="no-text"></p>
+</section>
+
+<!-- ===== PART 3: FLOATING PHOTOS ===== -->
+<section class="screen" id="screen-photos">
+  <p class="hint">tap a photo 💌</p>
+  <div id="floaters"></div>
+  <button class="btn" id="photos-next">Next 💛</button>
+  <button class="btn ghost" id="freeze-btn"></button>   <!-- text is set in the script (FREEZE_TEXT / FLOAT_TEXT) -->
+</section>
+
+<!-- popup shown when a photo is tapped (filled in by JavaScript) -->
+<div id="modal" aria-hidden="true">
+  <div class="card">
+    <div class="pic" id="m-pic"></div>
+    <div class="text">
+      <h3 id="m-title"></h3>
+      <p id="m-letter"></p>
+    </div>
+    <button class="btn close" id="m-close">Close</button>
+  </div>
+</div>
+
+<!-- ===== PART 4: BIRTHDAY MESSAGE ===== -->
+<section class="screen" id="screen-birthday">
+  <div id="scroller"></div>   <!-- dialogs are built from the DIALOGS list below -->
+  <div class="arrow" id="scroll-arrow">⌄</div>
+</section>
+
+<!-- ===== PART 5: FINAL SCREEN (flower GIF) ===== -->
+<section class="screen" id="screen-canvas">
+  <!-- To swap the picture, change the file name in src (keep the GIF in the same folder as this file) -->
+  <img id="final-gif" src="afterglyph-teya-gazania.gif" alt="Animated bouquet of flowers" autoplay muted>
+  <!-- You can still add your own HTML (text, buttons) here, on top of the GIF -->
+</section>
+
+<!-- ===== MUSIC: mute button + the audio player (tracks are set in the MUSIC list below) ===== -->
+<button id="mute-btn" aria-label="Mute music" aria-pressed="false">🔊</button>
+<audio id="bgm" loop preload="auto"></audio>
+
+
+<script src="script.js"></script>
+</body>
+</html>
